@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142d27" />
+    <title>Secret Santa Draw</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./draw.js" defer></script>
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <div class="seal" aria-hidden="true">✦</div>
+        <h1>Secret Santa</h1>
+      </header>
+
+      <section id="entry" aria-label="Enter the draw">
+        <form id="entry-form">
+          <div id="roster-field">
+            <label for="roster">Names in the exchange</label>
+            <p class="hint" id="roster-hint">
+              Enter one name per line. Use initials or nicknames to distinguish
+              people with the same name.
+            </p>
+            <textarea
+              id="roster"
+              rows="5"
+              required
+              aria-describedby="roster-hint"
+              placeholder="Alex&#10;Jordan&#10;Sam"
+            ></textarea>
+          </div>
+          <label for="participant">Your name</label>
+          <input
+            id="participant"
+            required
+            autocomplete="off"
+            placeholder="Enter your name"
+          />
+          <p id="entry-error" class="error" role="alert"></p>
+          <button type="submit">
+            Continue to draw <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p id="remaining" class="hint"></p>
+      </section>
+
+      <section id="rolling" aria-labelledby="rolling-title" hidden>
+        <h2 id="rolling-title" tabindex="-1">Ready to draw?</h2>
+        <p id="rolling-hint" class="hint">Keep the name you draw a secret.</p>
+        <div class="window">
+          <div class="reel" id="reel" aria-hidden="true">
+            <div id="reel-track">
+              <span>✦</span><span>❄</span><span>✧</span><span>❄</span
+              ><span>✦</span><span>✧</span><span>❄</span><span>✦</span>
+            </div>
+          </div>
+          <p id="result" role="status" aria-live="polite"></p>
+        </div>
+        <button id="draw" type="button">Draw a name</button>
+        <button id="next" class="secondary" type="button">Back</button>
+        <p id="draw-error" class="error" role="alert"></p>
+      </section>
+
+      <footer id="controls" hidden>
+        <p class="hint">Use this browser for the whole exchange.</p>
+        <button id="reset" class="secondary" type="button">
+          Start a new exchange
+        </button>
+      </footer>
+    </main>
+  </body>
+</html>
